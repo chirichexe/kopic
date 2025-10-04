@@ -1,0 +1,12 @@
+apiVersion: networking.istio.io/v1
+kind: WorkloadGroup
+metadata:
+  name: "edge-metrics"
+  namespace: "default"
+spec:
+  metadata:
+    labels:
+      app: "edge-metrics"
+  template:
+    serviceAccount: "edge-sa"
+    network: "vm-network"

@@ -1,0 +1,20 @@
+# Nome logico dell'app/servizio che gira sulla VM Edge
+VM_APP="edge-metrics"
+
+# Namespace sul cluster Kubernetes dove registrare la WorkloadEntry
+VM_NAMESPACE="default"
+
+# Directory sul CLOUD dove salvare i certificati e i file generati
+WORK_DIR="$HOME/istio-vm/$VM_APP"
+
+# Service Account Kubernetes associato alla VM
+SERVICE_ACCOUNT="edge-sa"
+
+# Nome della rete fisica/logica del cluster Kubernetes
+CLUSTER_NETWORK="cluster-network"
+
+# Nome della rete fisica/logica delle VM edge
+VM_NETWORK="vm-network"
+
+# Nome logico del cluster (usato anche come clusterID nella VM)
+CLUSTER="cluster1"

@@ -1,0 +1,15 @@
+apiVersion: iot.iotprovider.crossplane.io/v1alpha1
+kind: IoTDevice
+metadata:
+  name: mqtt-device-74
+  namespace: mqtt-ns
+  labels:
+    protocol: mqtt
+spec:
+  forProvider:
+    name: mqtt-endpoint
+    ip: 192.168.17.140
+    status: online
+
+  providerConfigRef:
+    name: example

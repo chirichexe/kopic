@@ -1,0 +1,19 @@
+apiVersion: iot.iotprovider.crossplane.io/v1alpha1
+kind: Experiment
+metadata:
+  name: copy-example
+spec:
+  forProvider:
+    name: copy-test
+    namespace: experiment-namespace-test-2
+    targetLabels:
+      location: lab4-unibo
+      environment: production
+
+    image: "nginx:latest"
+    ports:
+      - containerPort: 80
+        hostPort: 8086
+
+  providerConfigRef:
+    name: example

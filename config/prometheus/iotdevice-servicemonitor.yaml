@@ -1,0 +1,19 @@
+# servicemonitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: iot-metrics
+  namespace: monitoring
+  labels:
+    app: iot-metrics
+spec:
+  selector:
+    matchLabels:
+      app: iot-metrics
+  namespaceSelector:
+    matchNames:
+      - monitoring
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 15s

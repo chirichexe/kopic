@@ -1,0 +1,21 @@
+apiVersion: iot.iotprovider.crossplane.io/v1alpha1
+kind: Experiment
+metadata:
+  name: iot-sensor-app-experiment
+spec:
+  forProvider:
+    name: iot-sensors-app
+    namespace: experiment-namespace-test
+    targetLabels:
+      location: lab4-unibo
+      environment: production
+
+    image: "iot-sensor-app"
+    env:
+      OTEL_SERVICE_NAME: "iot-sensor-app"
+      OTEL_EXPORTER_OTLP_ENDPOINT: "http://localhost:4317"
+    networkMode: host
+    restartPolicy: "Always"
+
+  providerConfigRef:
+    name: example

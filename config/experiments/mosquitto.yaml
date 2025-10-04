@@ -1,0 +1,19 @@
+apiVersion: iot.iotprovider.crossplane.io/v1alpha1
+kind: Experiment
+metadata:
+  name: mqtt-experiment
+spec:
+  forProvider:
+    name: mqtt-broker
+    namespace: mqtt-ns
+    targetLabels:
+      protocol: mqtt
+    
+    image: "eclipse-mosquitto:2.0.15"
+    ports:
+      - containerPort: 1883
+        hostPort: 31883
+    restartPolicy: "always"
+
+  providerConfigRef:
+    name: example

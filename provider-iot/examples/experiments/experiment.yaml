@@ -1,0 +1,15 @@
+apiVersion: iot.iotprovider.crossplane.io/v1alpha1
+kind: Experiment
+metadata:
+  name: example
+spec:
+  forProvider:
+    name: test
+    namespace: experiment-namespace-test
+    duration: 10m
+    targetLabels:
+      location: lab4-unibo
+      environment: production
+
+  providerConfigRef:
+    name: example

@@ -1,0 +1,19 @@
+apiVersion: iot.iotprovider.crossplane.io/v1alpha1
+kind: IoTDevice
+metadata:
+  name: device-test
+  namespace: experiment-namespace-test
+  labels:
+    environment: production
+    location: lab4-unibo
+spec:
+  forProvider:
+    name: device-001
+    labels:
+      place: lab4
+      capability: humidity
+    ip: 192.168.56.10
+    status: online
+
+  providerConfigRef:
+      name: example
