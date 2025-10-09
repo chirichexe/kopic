@@ -65,19 +65,16 @@ kopic/
 
 ## 🚀 Getting Started
 
-This project was built and tested on a **k3s cluster** with limited resources (Raspberry Pi).  
+This project was built and tested on a **k3s cluster**, extended with **Crossplane** with limited resources (Raspberry Pi).  
 To experiment with KOPIC locally:
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/kopic.git
+git clone https://github.com/chirichexe/kopic.git
 cd kopic
 
 # Apply base CRDs
-kubectl apply -f config/crd/
-
-# Deploy Crossplane resources
-kubectl apply -f config/crossplane/
+kubectl apply -f config/crd/crossplane
 
 # Deploy Istio and Prometheus manifests as needed
 kubectl apply -f config/istio/
