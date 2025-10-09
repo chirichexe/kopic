@@ -39,38 +39,25 @@ Key goals of the project include:
 ## 📂 Repository Structure
 ```
 kopic/
-├── cmd/                     # main entrypoints per i controller/operator
-│   └── device-controller/   # esempio di controller specifico
+├── apps/                    # apps deployed for the platform
 │
-├── pkg/                     # librerie riusabili (logica comune, util)
+├── provider-iot/            # Crossplane controller (provider) code
 │
-├── controllers/             # codice dei controller Crossplane (provider)
-│   └── iotdevice_controller.go
-│
-├── config/                  # manifesti Kubernetes
-│   ├── crd/                 # definizioni CRD personalizzate
-│   ├── crossplane/          # risorse provider Crossplane
+├── config/                  # Kubernetes manifests
+│   ├── iotdevices/          # test iotd 
+│   ├── crossplane/          # provider Crossplane resources
 │   ├── istio/               # workloadEntry, virtualService, gateway...
 │   ├── prometheus/          # ConfigMap, ServiceMonitor, rules
-│   └── experiments/         # esperimenti di test (es. Experiment CRD)
+│   └── experiments/         # test experiments
 │
-├── deployments/             # Helm chart o kustomize overlay per deploy
-│   ├── base/
-│   └── overlays/            # es. dev, staging, prod
+├── docs/                    # all the documentation files
 │
-├── test/                    # test automatici
-│   ├── integration/         # test su cluster (kind/k3s)
-│   ├── e2e/                 # end-to-end con controller + risorse
-│   └── resources/           # manifesti di test
+├── test/                    # test scripts for the platform
 │
-├── docs/                    # documentazione (architettura, tesi, guide)
-│   └── architecture.md
 │
-├── scripts/                 # script utili (setup cluster, cleanup, ecc.)
-│
-├── Makefile                 # comandi build, test, lint
-├── go.mod / go.sum          # se il progetto è in Go
-├── README.md                # descrizione del progetto
+├── Makefile                 # empty for now
+├── go.mod / go.sum          
+├── README.md                # you are here!
 └── LICENSE
 ```
 
